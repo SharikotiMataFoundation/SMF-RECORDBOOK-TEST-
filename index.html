@@ -123,14 +123,14 @@ body.printing #printSheet{display:block!important;background:#fff;color:#17251e;
 </div>
 </section>
 
-<section class="card">
+<section class="card" id="certificateSection">
 <h2>📜 प्रमाणपत्र / प्रिंट</h2>
 <p class="note">कर्मचारी चुनकर नियुक्ति, अनुभव या कार्यकाल प्रमाणपत्र का प्रारूप तैयार करें। फिर “PDF सेव करें” चुनें और प्रिंट डायलॉग में “Save as PDF” चुनें। आधिकारिक जारी करने से पहले विवरण और हस्ताक्षर जाँच लें।</p>
 <button class="full" onclick="openCertificate()">प्रमाणपत्र तैयार करें</button>
 <div id="certificatePreview" class="hidden"></div>
 </section>
 
-<section class="card">
+<section class="card" id="billingSection">
 <h2>🧾 बिल और रसीद</h2>
 <p class="note">यहाँ बिल या दान रसीद का प्रिंट-योग्य प्रारूप तैयार करें। सेव करने के लिए संबंधित रजिस्टर में विवरण अलग से दर्ज करें। PDF बनाने के लिए प्रिंट स्क्रीन में “Save as PDF” चुनें।</p>
 <div class="grid"><button onclick="makeDocument('receipt')">दान रसीद तैयार करें</button><button class="secondary" onclick="makeDocument('bill')">बिल तैयार करें</button></div><div id="documentPreview" class="hidden"></div>
@@ -299,6 +299,8 @@ function applyRoleControls(){
  setVisible("dashCertificate",isDirector);
  setVisible("dashReceipt",isDirector);
  setVisible("dashBill",isDirector);
+ setVisible("certificateSection",isDirector);
+ setVisible("billingSection",isDirector);
  const addBtn=document.querySelector('button[onclick="openAdd(currentReg)"]');
  if(addBtn)addBtn.classList.toggle("hidden",!canAdd(currentReg));
 }
