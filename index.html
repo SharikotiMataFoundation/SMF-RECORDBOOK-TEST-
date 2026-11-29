@@ -86,8 +86,8 @@ body.printing #printSheet{display:block!important;background:#fff;color:#17251e;
 <button id="dashCertificate" onclick="openCertificate()">📜 प्रमाणपत्र बनाएं</button>
 <button id="dashReceipt" class="gold" onclick="makeDocument('receipt')">🧾 दान रसीद बनाएं</button>
 <button id="dashBill" class="secondary" onclick="makeDocument('bill')">📑 बिल बनाएं</button>
-<button class="secondary" onclick="exportCSV()">📤 CSV रिपोर्ट</button>
-<button class="secondary" onclick="backupJSON()">💾 बैकअप डाउनलोड</button>
+<button id="dashCsv" class="secondary" onclick="exportCSV()">📤 CSV रिपोर्ट</button>
+<button id="dashBackup" class="secondary" onclick="backupJSON()">💾 बैकअप डाउनलोड</button>
 <button id="restoreBackupBtn" class="secondary" onclick="document.getElementById('restoreFile').click()">♻️ बैकअप रिकवर</button>
 <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreJSON(event)">
 </div>
@@ -138,7 +138,7 @@ body.printing #printSheet{display:block!important;background:#fff;color:#17251e;
 <section class="card">
 <h2>🛡️ डेटा सुरक्षा</h2>
 <p class="note">लॉगिन होने पर रिकॉर्ड इस अकाउंट के Supabase क्लाउड में भी सेव होते हैं। बिना लॉगिन के रिकॉर्ड केवल इसी ब्राउज़र में रहेंगे। फोन बदलने या ब्राउज़र डेटा मिटाने से पहले JSON बैकअप डाउनलोड करें।</p>
-<div class="grid"><button class="secondary" onclick="backupJSON()">पूरा बैकअप डाउनलोड</button><button id="clearAllBtn" class="danger" onclick="clearAll()">सारा डेटा मिटाएं</button></div><label for="logoUpload">फाउंडेशन का लोगो चुनें (JPG/PNG)</label><input id="logoUpload" type="file" accept="image/*" onchange="saveLogo(event)"><p class="note">लोगो इसी ब्राउज़र में सेव होगा। फोटो/PDF रिकॉर्ड के साथ जोड़े जा सकते हैं। बड़ी फाइलों से मोबाइल ब्राउज़र का स्टोरेज भर सकता है।</p>
+<div class="grid"><button id="fullBackupBtn" class="secondary" onclick="backupJSON()">पूरा बैकअप डाउनलोड</button><button id="clearAllBtn" class="danger" onclick="clearAll()">सारा डेटा मिटाएं</button></div><label for="logoUpload">फाउंडेशन का लोगो चुनें (JPG/PNG)</label><input id="logoUpload" type="file" accept="image/*" onchange="saveLogo(event)"><p class="note">लोगो इसी ब्राउज़र में सेव होगा। फोटो/PDF रिकॉर्ड के साथ जोड़े जा सकते हैं। बड़ी फाइलों से मोबाइल ब्राउज़र का स्टोरेज भर सकता है।</p>
 </section>
 </main>
 <footer>SHARIKOTI MATA FOUNDATION · RecordBook App · बिना सदस्यता शुल्क के</footer>
@@ -146,7 +146,7 @@ body.printing #printSheet{display:block!important;background:#fff;color:#17251e;
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>होम</button>
 <button onclick="openAdd('staff')">👥<br>कर्मचारी</button>
 <button onclick="openAdd('gauvansh')">🐄<br>गौवंश</button>
-<button onclick="exportCSV()">📊<br>रिपोर्ट</button>
+<button id="navCsv" onclick="exportCSV()">📊<br>रिपोर्ट</button>
 </nav>
 
 <div class="modal" id="rowModal"><div class="box">
@@ -294,6 +294,11 @@ function applyRoleControls(){
  setVisible("permissionManagerCard",isDirector);
  setVisible("restoreBackupBtn",false);
  setVisible("restoreFile",false);
+    setVisible("dashCsv",isDirector);
+    setVisible("dashBackup",isDirector);
+    setVisible("fullBackupBtn",isDirector);
+    setVisible("navCsv",isDirector);
+    document.querySelectorAll('button[onclick^="exportOne("'] ).forEach(el=>el.classList.toggle("hidden",!isDirector));
  setVisible("dashAddStaff",canAdd("staff"));
  setVisible("dashAddCow",canAdd("gauvansh"));
  setVisible("dashCertificate",isDirector);
