@@ -298,7 +298,7 @@ function applyRoleControls(){
     setVisible("dashBackup",isDirector);
     setVisible("fullBackupBtn",isDirector);
     setVisible("navCsv",isDirector);
-    document.querySelectorAll('button[onclick^="exportOne("'] ).forEach(el=>el.classList.toggle("hidden",!isDirector));
+  document.querySelectorAll('button[onclick^="exportOne("]').forEach(el=>el.classList.toggle("hidden",!isDirector));
  setVisible("dashAddStaff",canAdd("staff"));
  setVisible("dashAddCow",canAdd("gauvansh"));
  setVisible("dashCertificate",isDirector);
@@ -577,6 +577,7 @@ function renderTable(){
  if(!r.data.length)out+='<p class="note" style="padding:10px">अभी कोई साझा रिकॉर्ड नहीं है।</p>';
  else out+='<table><thead><tr>'+r.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'<th class="noprint">कार्य</th></tr></thead><tbody>'+r.data.map((row,i)=>'<tr>'+r.cols.map((_,j)=>'<td>'+esc(row[j])+'</td>').join('')+'<td class="noprint">'+(director?'<div class="actions"><button onclick="editRow('+i+')">✏️</button><button class="danger" onclick="deleteRow('+i+')">🗑️</button></div>':'केवल देखें')+'</td></tr>').join('')+'</tbody></table>';
  host.innerHTML=out;
+  applyRoleControls();
 }
 function editRow(i){
  if(sharedRole!=='director'){alert('रिकॉर्ड बदलने का अधिकार केवल Director को है।');return;}
